@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoodFlix — What you watch should match how you feel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#top">MOODFLIX</a>
+  <div class="nav-actions">
+    <button class="ghost" id="surprise">🎲 Surprise me</button>
+    <button class="ghost" id="listBtn">♥ My List <span class="count" id="listCount">0</span></button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- 1. Ask -->
+  <section class="intro" id="intro">
+    <h1>How are you feeling right now?</h1>
+    <p class="sub">Tell me, or tap a mood. I'll find what to watch on Netflix and a healthy bite to go with it.</p>
+
+    <div class="ask" id="ask">
+      <textarea id="say" rows="1" placeholder="e.g. “long day, want something funny in Korean, craving noodles”" aria-label="Tell me how you feel"></textarea>
+      <button class="round mic" id="mic" aria-label="Speak" title="Speak"><span class="micIcon">🎤</span></button>
+      <button class="round go" id="analyze" aria-label="Find my vibe" title="Find my vibe">➜</button>
+    </div>
+    <div class="tell-status" id="tellStatus" aria-live="polite"></div>
+    <div class="examples" id="examples"></div>
+
+    <div class="divider"><span>or tap a mood</span></div>
+    <div class="moods" id="moods" role="radiogroup" aria-label="Mood"></div>
+
+    <div class="langrow">
+      <span class="langlabel">🌐 In which language?</span>
+      <div class="chips" id="langQuick"></div>
+    </div>
+  </section>
+
+  <!-- 2. Your vibe bar -->
+  <div class="vibebar" id="vibebar" hidden>
+    <div class="vibe-inner">
+      <div class="pills" id="pills"></div>
+      <div class="vibe-actions">
+        <button class="ghost" id="tune">⚙ Fine-tune <span class="count" id="tuneCount" hidden>0</span></button>
+        <button class="ghost" id="reset">Start over</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. Picks -->
+  <section id="results"></section>
+</main>
+
+<!-- Fine-tune drawer -->
+<div class="scrim" id="scrim" hidden></div>
+<aside class="drawer" id="drawer" aria-label="Fine-tune" aria-hidden="true">
+  <div class="drawer-head"><h2>Fine-tune</h2><button class="x" id="drawerClose" aria-label="Close">✕</button></div>
+  <div class="drawer-body">
+    <div class="f"><label>Type</label><div class="chips" id="cats"></div></div>
+    <div class="f"><label>Genre <span class="hint">pick any</span></label><div class="chips" id="genres"></div></div>
+    <div class="f"><label>Show's language</label><button class="langbtn" id="langBtn2"></button></div>
+    <div class="f"><label>How I'll watch it</label><div class="chips" id="langMode"></div></div>
+    <div class="f"><label>Format</label><div class="chips" id="formats"></div></div>
+    <div class="f"><label>Open Netflix in</label><div class="chips" id="openMode"></div>
+      <p class="hint2" id="openHint"></p></div>
+  </div>
+  <div class="drawer-foot"><button class="btn red" id="drawerDone">Show my picks</button></div>
+</aside>
+
+<div class="modal" id="modal" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<footer>
+  MoodFlix is an unofficial companion, not affiliated with Netflix. Availability depends on your region and plan.
+  Food ideas lean healthy; they're general suggestions, not medical or dietary advice.
+</footer>
+
+<script src="data.js"></script>
+<script src="food.js"></script>
+<script src="world.js"></script>
+<script src="nlu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
